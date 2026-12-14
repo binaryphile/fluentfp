@@ -101,7 +101,7 @@ Extends D1's defined-type approach to terminal slices that need domain-specific 
 ```go {ignore}
 type Float64 []float64   // Sum, Max, Min
 type Int    []int         // Sum, Max, Min
-type String []string      // Unique, Contains, ContainsAny, ToSet, NonEmpty, Join
+type String []string      // Unique, Contains, ContainsAny, Matches, Each, Len, ToSet, Join, NonEmpty
 ```
 
 Other types remain aliases with no additional methods:
@@ -116,6 +116,8 @@ type Rune    = Mapper[rune]
 ```
 
 **Not all defined types:** would add method sets with no terminal operations to justify them.
+
+**Terminal, not Mapper:** each of the three carries only its listed methods and none of `Mapper`'s (`Find`, `KeepIf`, `Any`, ...). Defining them over the bare slice is what makes room for the terminal methods, and the cost is that `Mapper`'s methods are not inherited. A chain that needs both builds with the standalone `Map`, which returns `Mapper[R]`. Like every slice type, these alias types defined in `internal/base`, so their methods are declared there, not in `slice`.
 
 ### D4: Option as value struct
 

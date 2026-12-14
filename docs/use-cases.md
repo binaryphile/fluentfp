@@ -126,6 +126,7 @@
 
 **Extensions:**
 - 1a. Collection is empty: System returns the appropriate empty result — zero for sums/counts, absence for lookups, initial value for accumulations, false for any-match checks, true for all-match checks, true for no-match checks, false for membership checks.
+- 1b. Collection is the built-in-typed result of a conversion to strings, integers or floats (UC-1, type conversion), and the derivation needed is not one that type offers: such a collection offers only terminal derivations -- sum, minimum and maximum for numbers; joining, deduplication, membership, matching and set conversion for strings (design D3). Developer converts with the cross-type transform instead; resume at step 2.
 - 2a. Developer searches for first matching element: System returns the match as an option, or not-ok if absent.
 - 2b. Developer searches for first matching element from the end: System returns the last match as an option, or not-ok if absent.
 - 2c. Developer searches for the position of the first matching element: System returns the index as an option, or not-ok if no element matches.
