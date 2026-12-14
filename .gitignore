@@ -15,3 +15,6 @@ testbuild
 
 # OS
 .DS_Store
+
+# A stray local build of a deleted tool, committed once by accident; keep it out.
+/migration-sim
