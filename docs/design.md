@@ -119,6 +119,8 @@ type Rune    = Mapper[rune]
 
 **Terminal, not Mapper:** each of the three carries only its listed methods and none of `Mapper`'s (`Find`, `KeepIf`, `Any`, ...). Defining them over the bare slice is what makes room for the terminal methods, and the cost is that `Mapper`'s methods are not inherited. A chain that needs both builds with the standalone `Map`, which returns `Mapper[R]`. Like every slice type, these alias types defined in `internal/base`, so their methods are declared there, not in `slice`.
 
+**Max and Min return an option:** not-ok when the slice is empty. An empty slice has no extremum, and a zero would pass for a real value. This is the same absence-is-normal pattern as `Mapper.Find` and `Heap.Min`.
+
 ### D4: Option as value struct
 
 ```go {ignore}

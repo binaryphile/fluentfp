@@ -156,6 +156,7 @@
   - Lazy operations: `KeepIf`, `Convert`, `Take`, `TakeWhile`, `Drop`, `DropWhile`, `Map`
   - Terminal operations: `Each`, `Collect`, `Find`, `Any`, `Seq`, `Fold`
   - Head-eager, tail-lazy. Pure/in-memory sources only.
+- **Behavior change:** `Max`/`Min` on `Int` and `Float64` return `option.Option[T]` again, not-ok when the slice is empty, reversing v0.24.0 (breaking change; added to this entry later, since the release did not record it)
 
 ## v0.40.0
 
