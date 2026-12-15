@@ -26,6 +26,8 @@ Stream name automatically derived from project directory: `tasks.fluentfp`. To s
 
 Use `mcp__era__code_search` for API signatures and package details.
 
+Each alias of an `internal/base` type in `slice` and `kv` (today `slice/types.go` and `kv/kv.go`) lists its methods after a `Methods of base.<Name>:` marker in its doc comment, so grep or `go doc` on the alias finds them (design D39). `TestAliasDocsListBaseMethods` keeps the lists exact and prints the replacement block when they drift.
+
 ### Container Variable Naming
 
 Variables holding `Option[T]` use a `*Option` suffix; variables holding `Result[T]` use a `*Result` suffix. This matters because fluentfp container types share method names (`FlatMap`, `Transform`, `Get`, etc.) — without the suffix, a reader seeing `order.FlatMap(validate)` can't tell if `order` is a `Result`, an `Option`, or a `Mapper` (slice). The suffix makes the container type visible at the call site:
@@ -280,7 +282,7 @@ both fail CI if regenerated output diverges from what's committed.
 When adding or changing packages, always update these docs as part of the same cycle (docs-first per protocol §3a — UC → design → README+CHANGELOG → impl → tests):
 
 1. **Use cases** (`docs/use-cases.md`) — Cockburn-style. Existing UC-1 through UC-13 are the canonical shape: Scope/Level/Actor line, Stakeholders, Postconditions, Minimal Guarantee, Preconditions, Main Scenario, Extensions, Sub-Variations. Update the scope line (top of file) and the Actor-Goal table when adding a new domain. UCs come first — they define WHAT the package does before design explains HOW.
-2. **Design** (`docs/design.md`) — Package structure table, mermaid diagram, design decisions (D-numbered; last entry is D38). Edge cases and rationale live here, not in the UC.
+2. **Design** (`docs/design.md`) — Package structure table, mermaid diagram, design decisions (D-numbered; last entry is D39). Edge cases and rationale live here, not in the UC.
 3. **README** (`README.md`) — Packages table, package highlights if warranted.
 4. **Package README** (`<pkg>/README.md`) — Per-package README following existing patterns (see `web/README.md`, `slice/README.md`, etc.).
 5. **CHANGELOG.md** — User-visible changes go under a new version heading (semver, see existing entries v0.59 / v0.60 / v0.61). Behavior changes get explicit "Behavior change:" notes; new features get one bullet.
