@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **slice**, **kv**: each alias of an internal/base type (Mapper, Entries, String, Int, Float64) lists its methods with signatures in its doc comment, after a `Methods of base.<Name>:` marker, so grep and go doc on the alias find them; a test keeps the lists exact (design D39).
+
 ## v0.115.0
 
 - **Module**: remove a stray 2.8 MB executable (`migration-sim`) that was committed at the repository root in v0.85.0; module downloads from this release on no longer include it.

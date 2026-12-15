@@ -9,6 +9,29 @@ import (
 // Indexing, ranging, and len all work as with a plain map.
 // The zero value is a nil map — safe for reads (len, range) but panics on write.
 // From does not copy; the Entries and the original map share the same backing data.
+//
+// Entries is an alias of base.Entries from fluentfp's internal/base package.
+// Mapper, Entries, Float64, Int and String in the method signatures below are
+// package slice's types of those names; this Entries is the same type as
+// slice.Entries.
+//
+// Methods of base.Entries:
+//
+//	KeepIf(fn func(K, V) bool) Entries[K, V]
+//	Keys() Mapper[K]
+//	RemoveIf(fn func(K, V) bool) Entries[K, V]
+//	ToAny(fn func(K, V) any) Mapper[any]
+//	ToBool(fn func(K, V) bool) Mapper[bool]
+//	ToByte(fn func(K, V) byte) Mapper[byte]
+//	ToError(fn func(K, V) error) Mapper[error]
+//	ToFloat32(fn func(K, V) float32) Mapper[float32]
+//	ToFloat64(fn func(K, V) float64) Float64
+//	ToInt(fn func(K, V) int) Int
+//	ToInt32(fn func(K, V) int32) Mapper[int32]
+//	ToInt64(fn func(K, V) int64) Mapper[int64]
+//	ToRune(fn func(K, V) rune) Mapper[rune]
+//	ToString(fn func(K, V) string) String
+//	Values() Mapper[V]
 type Entries[K comparable, V any] = base.Entries[K, V]
 
 // From converts a map to Entries for fluent operations.

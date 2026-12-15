@@ -282,10 +282,10 @@ both fail CI if regenerated output diverges from what's committed.
 When adding or changing packages, always update these docs as part of the same cycle (docs-first per protocol §3a — UC → design → README+CHANGELOG → impl → tests):
 
 1. **Use cases** (`docs/use-cases.md`) — Cockburn-style. Existing UC-1 through UC-13 are the canonical shape: Scope/Level/Actor line, Stakeholders, Postconditions, Minimal Guarantee, Preconditions, Main Scenario, Extensions, Sub-Variations. Update the scope line (top of file) and the Actor-Goal table when adding a new domain. UCs come first — they define WHAT the package does before design explains HOW.
-2. **Design** (`docs/design.md`) — Package structure table, mermaid diagram, design decisions (D-numbered; last entry is D39). Edge cases and rationale live here, not in the UC.
+2. **Design** (`docs/design.md`) -- Package structure table, mermaid diagram, design decisions (D-numbered; last entry is D39). Edge cases and rationale live here, not in the UC.
 3. **README** (`README.md`) — Packages table, package highlights if warranted.
 4. **Package README** (`<pkg>/README.md`) — Per-package README following existing patterns (see `web/README.md`, `slice/README.md`, etc.).
-5. **CHANGELOG.md** — User-visible changes go under a new version heading (semver, see existing entries v0.59 / v0.60 / v0.61). Behavior changes get explicit "Behavior change:" notes; new features get one bullet.
+5. **CHANGELOG.md** -- User-visible changes go under a top `## Unreleased` section; the release step renames that heading to the version it tags (semver, see existing entries v0.59 / v0.60 / v0.61), so no heading ever names a version that has no tag. Behavior changes get explicit "Behavior change:" notes; new features get one bullet.
 
 ### Snippet compile-check suite
 

@@ -117,7 +117,7 @@ type Rune    = Mapper[rune]
 
 **Not all defined types:** would add method sets with no terminal operations to justify them.
 
-**Terminal, not Mapper:** each of the three carries only its listed methods and none of `Mapper`'s (`Find`, `KeepIf`, `Any`, ...). Defining them over the bare slice is what makes room for the terminal methods, and the cost is that `Mapper`'s methods are not inherited. A chain that needs both builds with the standalone `Map`, which returns `Mapper[R]`. Like every slice type, these alias types defined in `internal/base`, so their methods are declared there, not in `slice`. Each alias lists those methods in its doc comment (D39).
+**Terminal, not Mapper:** each of the three carries only its listed methods. `String` shares `Each` and `Len` with `Mapper` but lacks `Find`, `KeepIf`, `Any` and `Mapper`'s other methods; `Int` and `Float64` share none. Defining them over the bare slice is what makes room for the terminal methods, and the cost is that `Mapper`'s methods are not inherited. A chain that needs both builds with the standalone `Map`, which returns `Mapper[R]`. Like every slice type, these are aliases of types defined in `internal/base`, so their methods are declared there, not in `slice`. Each alias lists those methods in its doc comment (D39).
 
 **Max and Min return an option:** not-ok when the slice is empty. An empty slice has no extremum, and a zero would pass for a real value. This is the same absence-is-normal pattern as `Mapper.Find` and `Heap.Min`.
 
@@ -868,9 +868,9 @@ Every alias in `slice` and `kv` of an `internal/base` type (`Mapper`, `Entries`,
 
 **Type names in the signatures:** `Mapper`, `Entries`, `Float64`, `Int` and `String` are package `slice`'s types of those names. Package-qualified names (`option.Option`, `either.Either`) are fluentfp's public packages. The test checks that every base type a signature names has a `slice` alias, and that every package-qualified name resolves to a package outside `internal/`.
 
-**Limit:** `go doc ./slice String` shows the list; a per-method query such as `go doc ./slice String.Join` still reports no such method, because the method set of the alias is not enumerated by `go doc`.
+**Limit:** `go doc ./slice String` shows the list; a per-method query such as `go doc ./slice String.Join` still reports no such method, because the method set of the alias is not enumerated by `go doc`. The listed lines carry no receiver, so grep for the method name followed by an opening parenthesis (for example `Join(`), not `String.Join` or `String) Join`.
 
-**Kept true by test:** `TestAliasDocsListBaseMethods` in `internal/base` parses the base source and the alias comments, and fails when a list is missing or differs from the base type's methods. The failure prints the full replacement block (marker, blank `//` line, method lines), ready to paste. It cross-checks the parsed method counts against `reflect`, so a method the source walk misses fails the test instead of dropping out silently.
+**Kept true by test:** `TestAliasDocsListBaseMethods` in `internal/base` parses the base source and the alias comments, and fails when a list is missing or differs from the base type's methods. The failure prints the full replacement block (marker, blank `//` line, method lines), ready to paste. It compares the sorted parsed method names against `reflect`, so a method the source walk misses fails the test instead of dropping out silently. It also requires each required alias to carry the base type's own name, and fails on any package outside `internal/` that imports `internal/base` and is not scanned.
 
 **Rejected:** generating the comments (the test already prints the exact block, and a generator would be a second tool to keep); signature checks for the convenience aliases (they point to `Mapper`'s list); moving the types out of `internal/base` (the shared base is the slice/kv design in the package table above).
 
