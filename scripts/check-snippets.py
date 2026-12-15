@@ -185,7 +185,7 @@ def check_compile_group(context, blocks):
         gomod_lines = [
             "module snippet",
             "",
-            "go 1.26",
+            "go 1.27",
             "",
             "require github.com/binaryphile/fluentfp v0.0.0",
         ]

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Module**: require Go 1.27 (was 1.26); consumers need a Go 1.27 toolchain.
 - **slice**, **kv**: each alias of an internal/base type (Mapper, Entries, String, Int, Float64) lists its methods with signatures in its doc comment, after a `Methods of base.<Name>:` marker, so grep and go doc on the alias find them; a test keeps the lists exact (design D39).
 
 ## v0.115.0
