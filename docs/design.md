@@ -117,7 +117,7 @@ type Rune    = Mapper[rune]
 
 **Not all defined types:** would add method sets with no terminal operations to justify them.
 
-**Terminal, not Mapper:** each of the three carries only its listed methods and none of `Mapper`'s (`Find`, `KeepIf`, `Any`, ...). Defining them over the bare slice is what makes room for the terminal methods, and the cost is that `Mapper`'s methods are not inherited. A chain that needs both builds with the standalone `Map`, which returns `Mapper[R]`. Like every slice type, these alias types defined in `internal/base`, so their methods are declared there, not in `slice`.
+**Terminal, not Mapper:** each of the three carries only its listed methods and none of `Mapper`'s (`Find`, `KeepIf`, `Any`, ...). Defining them over the bare slice is what makes room for the terminal methods, and the cost is that `Mapper`'s methods are not inherited. A chain that needs both builds with the standalone `Map`, which returns `Mapper[R]`. Like every slice type, these alias types defined in `internal/base`, so their methods are declared there, not in `slice`. Each alias lists those methods in its doc comment (D39).
 
 **Max and Min return an option:** not-ok when the slice is empty. An empty slice has no extremum, and a zero would pass for a real value. This is the same absence-is-normal pattern as `Mapper.Find` and `Heap.Min`.
 
@@ -859,3 +859,19 @@ Where packages depend on each other, and why:
 
 **Scope:** Applies to both write paths that accept caller `Headers` — `writeResponse` (success) and `writeWebError` (error rendering via `*Error.Headers`). `writeInternalError` (the fallback for marshal failures and unmapped errors) does not take caller `Headers` and is unaffected.
 
+
+### D39: Re-exported aliases list their methods
+
+Every alias in `slice` and `kv` of an `internal/base` type (`Mapper`, `Entries`, `String`, `Int`, `Float64`) carries a doc comment with a sentence naming the base type, then a marker line `Methods of base.<Name>:`, then each exported method of the base type on one line. The lines form a doc-comment code block (a blank `//` line before the block, each line tab-indented, so gofmt leaves it stable), sorted by method name. Each line is `Name(params) results`: the method's signature in the canonical `go/types.ExprString` rendering, one line with canonical spacing (for example `KeepIf(fn func(T) bool) Mapper[T]`). `kv.Entries` gains one more sentence saying that `Mapper`, `Entries`, `Float64`, `Int` and `String` in its signatures are package `slice`'s types, and that its `Entries` is the same type as `slice`'s. The convenience aliases (`Any`, `Bool`, ...) are instantiations of `Mapper`; their comments say they have `Mapper`'s methods and carry no list.
+
+**Why:** `go doc` on an alias prints only the alias declaration and its own doc comment, and a grep of `slice/` finds no method declarations, because the methods are declared in `internal/base`. A reader of package `slice` therefore cannot find `String.Join` and its siblings from the package they import. The comment is the one place both tools read.
+
+**Type names in the signatures:** `Mapper`, `Entries`, `Float64`, `Int` and `String` are package `slice`'s types of those names. Package-qualified names (`option.Option`, `either.Either`) are fluentfp's public packages. The test checks that every base type a signature names has a `slice` alias, and that every package-qualified name resolves to a package outside `internal/`.
+
+**Limit:** `go doc ./slice String` shows the list; a per-method query such as `go doc ./slice String.Join` still reports no such method, because the method set of the alias is not enumerated by `go doc`.
+
+**Kept true by test:** `TestAliasDocsListBaseMethods` in `internal/base` parses the base source and the alias comments, and fails when a list is missing or differs from the base type's methods. The failure prints the full replacement block (marker, blank `//` line, method lines), ready to paste. It cross-checks the parsed method counts against `reflect`, so a method the source walk misses fails the test instead of dropping out silently.
+
+**Rejected:** generating the comments (the test already prints the exact block, and a generator would be a second tool to keep); signature checks for the convenience aliases (they point to `Mapper`'s list); moving the types out of `internal/base` (the shared base is the slice/kv design in the package table above).
+
+No use-case change: this documents the existing API, and no behavior or use-case contract changes.
